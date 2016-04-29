@@ -58,8 +58,11 @@ server {
     keepalive_timeout 10;
 }
 ```
+
+After updating the configuration, restart nginx: `sudo service nginx restart`
+
 # Configuring Unicorn
-Create the following script in `/etc/init.d/unicorn_httpillage`. This will be used to start the server.
+Create the following script in `/etc/init.d/unicorn_httpillage`. This will be used to start the server. Once the following script is in place you can start unicorn by executing `sudo /etc/init.d/unicorn_httpillage start`
 
 ```
 #!/bin/sh
@@ -87,7 +90,7 @@ ENV="production"
 # environment settings
 PATH="/home/$USER/.rbenv/shims:/home/$USER/.rbenv/bin:$PATH"
 CMD="cd $APP_ROOT && bundle exec unicorn -c config/unicorn.rb -E $ENV -D"
-PID="$APP_ROOT/shared/pids/unicorn.pid"
+PID="$APP_ROOT/tmp/pids/unicorn.pid"
 OLD_PID="$PID.oldbin"
 
 # make sure the app exists
