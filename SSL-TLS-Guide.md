@@ -1,0 +1,1 @@
+By default, the httpillage server is designed to operate via SSL/TLS only when ran in production mode. This is ensured through the use of the `config.force_ssl = true` directive within the config/environments/production.rb file. This directive ensures that the session cookie is set with the `Secure` flag, and that the application leverages the `Strict-transport-security` header.
