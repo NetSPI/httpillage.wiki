@@ -140,3 +140,11 @@ At this point you should be able to access your httpillage instance via SSL/TLS.
 2. Under the `security` tab, click `view certificate`.
 3. Under the `general` tab, click the root CA certificate and then click `export`.
 4. Save the file as a `DER` file.
+
+You will now leverage the `keytool` utility to import the certificate into Java's keystore.
+
+1. Find the location of the proper `cacerts` file. On OS X mine was `/Library/Java/JavaVirtualMachines/jdk1.8.0_91.jdk/Contents/Home/jre/lib/security/cacerts`
+2. `sudo keytool -import -alias DSTRootCAX3 -keystore /Library/Java/JavaVirtualMachines/jdk1.8.0_91.jdk/Contents/Home/jre/lib/security/cacerts -file DSTRootCAX3`
+3. Restart your computer.
+
+Things should work fine now!
