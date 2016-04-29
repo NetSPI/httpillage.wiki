@@ -132,3 +132,11 @@ case $1 in
     ;;
 esac
 ```
+
+# Configuring Burp
+At this point you should be able to access your httpillage instance via SSL/TLS. Depending on your certificate, Burp may complain when trying to send data to the httpillage server. If you look in ` Extender -> httpillage -> Errors ` you'll see a warning about `PKIX Path Building Failed`. This means that the certificate is not trusted by Burp, and as such, it needs to be installed manually into Java's truststore. This can be accomplished as follows:
+
+1. Open the site in firefox, click on the certificate, then click `more information`.
+2. Under the `security` tab, click `view certificate`.
+3. Under the `general` tab, click the root CA certificate and then click `export`.
+4. Save the file as a `DER` file.
